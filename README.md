@@ -148,7 +148,8 @@ Choose your widgets, rows, and theme in the live editor:
 codex-powerline configure
 ```
 
-Save your layout, then launch `codex-powerline run`. The IDE extensions use
+Save your layout, then launch `codex-powerline run`. Builds that include the
+`cpl` shortcut can launch the same session with `cpl`. The IDE extensions use
 the same saved layout after **Restart Terminal**.
 
 ### Configure with Codex
