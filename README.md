@@ -130,6 +130,24 @@ npm uninstall --global @powerline-dev/codex-powerline-cli
 
 Uninstalling Powerline keeps Codex CLI, your saved layout, and installed fonts.
 
+### 🐋 Use in Orca
+
+1. [Install Powerline](#-install) for your platform, then run
+   `codex-powerline configure` to save your widgets, rows, and theme.
+2. In Orca, open **Settings → Agents → Codex** and choose **CLI** as the
+   launch mode.
+3. Change the Codex command from `codex` to:
+
+   ```sh
+   codex-powerline run
+   ```
+
+4. Open a new Codex terminal in Orca. Powerline uses the same saved layout
+   as when you launch it from your regular terminal.
+
+If Orca cannot find `codex-powerline`, use the full path to its executable
+followed by `run` in the command setting.
+
 ## ✨ Features
 
 - 🎨 **Make it yours.** Stack rows, pick a theme, and tweak colors and separators with a live preview.
