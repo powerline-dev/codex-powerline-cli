@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `cpl` as a shortcut for `codex-powerline run`.
+
 ## 1.0.7
 
 - Validate CLI changes in GitHub Actions and automatically publish new stable

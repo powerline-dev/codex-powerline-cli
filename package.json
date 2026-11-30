@@ -6,7 +6,9 @@
   "module": "./dist/codex-powerline.js",
   "type": "module",
   "bin": {
-    "codex-powerline": "./dist/codex-powerline.js"
+    "codex-powerline": "./dist/codex-powerline.js",
+    "cpl": "./dist/cpl.js",
+    "codex-powerline-cli": "./dist/codex-powerline.js"
   },
   "exports": {
     ".": {
