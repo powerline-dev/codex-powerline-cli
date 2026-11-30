@@ -22,6 +22,47 @@ See [AGENTS.md](../AGENTS.md) for the project map and development workflows.
 The [VS Code extension](https://github.com/powerline-dev/codex-powerline-vscode)
 launches the installed CLI and uses the same settings and widgets.
 
+## Orca CLI tabs
+
+In Orca's agent settings, select Codex, choose its **CLI** surface, and set
+its **Command** to:
+
+```sh
+codex-powerline codex
+```
+
+Keep Codex selected as the default agent if you want new default-agent tabs
+to use Powerline. Save the previous Command value so you can restore it.
+Use `codex-powerline configure` to choose the footer layout.
+
+For an unpublished checkout, build with `bun run build` and use absolute paths
+in the Command field, quoting paths that contain spaces:
+
+```text
+"/absolute/path/to/node" "/absolute/path/to/codex-powerline-cli/dist/codex-powerline.js" codex
+```
+
+The compatible launcher adds Powerline to interactive sessions, including
+`resume` and `fork`. It forwards background commands such as `app-server`,
+`exec`, login, help, and version directly to the installed stock Codex.
+Non-interactive input, explicit remote connections, and argument forms it
+does not recognize also go directly to Codex. This includes image arguments
+combined short options, and `--no-alt-screen`. These fallback launches use
+Codex's own footer.
+The initial argument routing targets Codex CLI 0.172.0.
+
+Arguments after `codex` belong to Codex. To use a separate Powerline layout,
+put its option before the command:
+
+```sh
+codex-powerline --config /absolute/path/to/layout.json codex
+```
+
+Orca's native chat UI does not display the terminal footer. The `run` and
+`cpl` commands remain interactive-only; use the compatible command above for
+Orca. To undo the integration, restore the previous Codex Command (or clear
+the override to use Orca's default). No Codex configuration changes are needed.
+
 ## Release preparation
 
 Update `package.json` and [CHANGELOG.md](../CHANGELOG.md), then run:

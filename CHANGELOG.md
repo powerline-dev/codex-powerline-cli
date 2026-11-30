@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `codex-powerline codex` for Orca CLI tabs and other Codex command
+  overrides, with Powerline for interactive sessions and stock Codex
+  forwarding for background commands.
 - Add `cpl` as a shortcut for `codex-powerline run`.
 
 ## 1.0.7
