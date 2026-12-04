@@ -14,6 +14,8 @@ themes, and a live configuration preview.
 
 One Powerline CLI. The same layouts, themes, and widgets across all three hosts.
 
+Listed in [Awesome Codex Plugins](https://github.com/hashgraph-online/awesome-codex-plugins#related-projects).
+
 Give a ⭐ if this project helped you!
 
 [![GitHub stars](https://img.shields.io/github/stars/powerline-dev/codex-powerline-cli?style=social)](https://github.com/powerline-dev/codex-powerline-cli)
