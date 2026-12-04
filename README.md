@@ -38,9 +38,7 @@ Give a ⭐ if this project helped you!
 
 ## 📥 Install
 
-The commands below apply after `@powerline-dev/codex-powerline-cli` is released on npm.
-For now, use the [development setup](docs/development.md). The executable name and
-settings path are unchanged.
+Install Codex Powerline from [npm](https://www.npmjs.com/package/@powerline-dev/codex-powerline-cli) using the commands for your platform below.
 
 If you still have the former unscoped package installed, it uses the same
 `codex-powerline` command. Use separate npm prefixes to keep both installs.
