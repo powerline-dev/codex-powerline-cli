@@ -28,6 +28,7 @@
     "assets/preview.png",
     "assets/platforms/",
     "docs/development.md",
+    "docs/cli.md",
     "scripts/payload.example.json",
     "assets/header.svg"
   ],

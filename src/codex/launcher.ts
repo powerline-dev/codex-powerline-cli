@@ -14,12 +14,14 @@ import { codexCommand } from './command';
 import { preparePtyHelper } from './pty-helper';
 import { CodexTelemetry } from './telemetry';
 import { paintTerminal } from './terminal';
+import { launchArguments } from './yolo-on-open';
 
 const ESC = '\x1b';
 const TOKEN_ENV = 'CODEX_POWERLINE_BRIDGE_TOKEN';
 
-export async function launchCodex(args: string[]): Promise<number> {
+export async function launchCodex(rawArgs: string[]): Promise<number> {
     const { stdin, stdout } = process;
+    const { args, yoloOnOpen } = launchArguments(rawArgs);
     if (!stdin.isTTY || !stdout.isTTY)
         throw new Error('Run requires an interactive terminal.');
     if (args.some(arg => /^--remote(?:=|-auth-token-env|$)/.test(arg))) {
@@ -32,7 +34,7 @@ export async function launchCodex(args: string[]): Promise<number> {
     const command = codexCommand();
     preparePtyHelper();
     const settings = await loadSettings();
-    const numLines = getCodexLines(settings.lines).filter(line => line.length > 0).length;
+    const numLines = Math.max(yoloOnOpen ? 1 : 0, getCodexLines(settings.lines).filter(line => line.length > 0).length);
     const dimensions = () => {
         const rows = Math.max(1, stdout.rows || 24);
         const reserved = Math.min(numLines, Math.max(0, rows - 3));
@@ -40,7 +42,12 @@ export async function launchCodex(args: string[]): Promise<number> {
     };
     let size = dimensions();
     const telemetry = new CodexTelemetry(process.cwd());
-    const bridge = await startBridge(command, telemetry);
+    let yoloWarning: string | undefined;
+    let showWarning: (() => void) | undefined;
+    const bridge = await startBridge(command, telemetry, yoloOnOpen ? (warning) => {
+        yoloWarning = warning;
+        showWarning?.();
+    } : undefined);
 
     try {
         const pty = nodePty.spawn(command.file, [...command.args, '--remote', bridge.url,
@@ -69,9 +76,10 @@ export async function launchCodex(args: string[]): Promise<number> {
             const paint = () => {
                 pendingFrame = undefined;
                 if (!done)
-                    stdout.write(paintTerminal(screen, footer, size.rows, cursorVisible, lastFrame));
+                    stdout.write(paintTerminal(screen, yoloWarning ? [yoloWarning.slice(0, size.cols), ...footer] : footer, size.rows, cursorVisible, lastFrame));
             };
             const schedule = () => { pendingFrame ??= setTimeout(paint, 16); };
+            showWarning = schedule;
             const rendererUnavailable = () => {
                 if (done) {
                     return;
@@ -156,6 +164,7 @@ export async function launchCodex(args: string[]): Promise<number> {
                 if (done)
                     return;
                 done = true;
+                showWarning = undefined;
                 clearInterval(timer);
                 if (pendingFrame)
                     clearTimeout(pendingFrame);

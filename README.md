@@ -148,6 +148,13 @@ Uninstalling Powerline keeps Codex CLI, your saved layout, and installed fonts.
 If Orca cannot find `codex-powerline`, use the full path to its executable
 followed by `run` in the command setting.
 
+For automatic Full Access without approvals on a new or resumed chat, use
+`codex-powerline run --yolo-on-open` instead. Powerline applies the setting
+after the chat opens, so `/resume` does not need a manual `/permissions` step.
+Use Codex CLI 0.172.0 or a release that supports `thread/settings/update`.
+Plain `--yolo` (or its long form) goes directly to Codex and still conflicts
+with remote resume. See the [CLI reference](docs/cli.md).
+
 ## ✨ Features
 
 - 🎨 **Make it yours.** Stack rows, pick a theme, and tweak colors and separators with a live preview.
