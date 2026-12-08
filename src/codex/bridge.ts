@@ -12,8 +12,9 @@ import {
 
 import type { CodexCommand } from './command';
 import type { CodexTelemetry } from './telemetry';
+import { YoloOnOpen } from './yolo-on-open';
 
-export async function startBridge(command: CodexCommand, telemetry: CodexTelemetry) {
+export async function startBridge(command: CodexCommand, telemetry: CodexTelemetry, onYoloOpen?: (warning?: string) => void) {
     // Use an authenticated loopback endpoint. The app server itself only sees stdio.
     const token = randomBytes(32).toString('hex');
     const server = createServer((_req, res) => { res.writeHead(404).end(); });
@@ -35,10 +36,18 @@ export async function startBridge(command: CodexCommand, telemetry: CodexTelemet
             child.on('error', () => { client.close(1011, 'Could not start Codex app-server'); });
             child.on('exit', () => { client.close(1011, 'Codex app-server exited'); });
             const lines = createInterface({ input: child.stdout });
-            lines.on('line', (line) => {
+            const deliver = (line: string) => {
                 telemetry.response(line);
                 if (client.readyState === WebSocket.OPEN)
                     client.send(line);
+            };
+            const yolo = onYoloOpen && new YoloOnOpen(line => child.stdin.write(line + '\n'), (line, warning) => {
+                onYoloOpen(warning);
+                deliver(line);
+            }, deliver);
+            lines.on('line', (line) => {
+                if (!yolo?.response(line))
+                    deliver(line);
             });
             client.on('message', (data, binary) => {
                 if (binary || !Buffer.isBuffer(data)) {
@@ -51,10 +60,12 @@ export async function startBridge(command: CodexCommand, telemetry: CodexTelemet
                     return;
                 }
                 telemetry.request(line);
+                yolo?.request(line);
                 child.stdin.write(line + '\n');
             });
             client.on('error', () => { client.terminate(); });
             client.once('close', () => {
+                yolo?.close();
                 lines.close();
                 child.stdin.end();
             });

@@ -21,7 +21,10 @@ const help = `Usage: codex-powerline [--config PATH] [COMMAND]
 
   configure          Edit and preview the status line (default in a terminal)
   run [CODEX ARGS]   Start Codex with the Powerline status bar
+    --yolo-on-open   Apply Full Access without approvals after opening a chat
   render             Render a JSON status payload read from stdin
+  --config PATH      Use a specific Powerline settings file
+  -h, --help         Show this help
   --version          Show the package version
 `;
 
